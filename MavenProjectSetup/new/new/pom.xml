@@ -51,9 +51,19 @@
 					</archive>
 				</configuration>
 			</plugin>
-
-
 		</plugins>
 	</build>
+
+	<profiles>
+		<profile>
+			<id>prd</id>
+			<properties>
+				<app.environment>development</app.environment>
+			</properties>
+			<build>
+				<finalName>new-application-prd</finalName>
+			</build>
+		</profile>
+	</profiles>
 
 </project>
