@@ -12,6 +12,17 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
 public class JdbcMutations {
+    static int updateByID(Connection conn, int id, int hours) throws SQLException {
+        String sql = "UPDATE course SET hours = ? WHERE courseID = ?";
+
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, hours);
+            ps.setInt(2, id);
+            return ps.executeUpdate();
+        }
+
+    }
+
     static long insertCourse(Connection conn, String title, int hours) throws SQLException {
         String sql = "INSERT INTO course (name,hours) VALUES (?,?)";
 
@@ -36,13 +47,19 @@ public class JdbcMutations {
 
         try (Connection conn = DriverManager.getConnection(URL, DB, password)) {
             Scanner sc = new Scanner(System.in);
-            System.out.println("Enter the course name ");
-            String title = sc.nextLine();
-            System.out.println("Enter the hours");
-            int hours = sc.nextInt();
+            // System.out.println("Enter the course name ");
+            // String title = sc.nextLine();
+            // System.out.println("Enter the hours");
+            // int hours = sc.nextInt();
 
-            long id = insertCourse(conn, title, hours);
-            System.out.println("ID is: " + id);
+            // long id = insertCourse(conn, title, hours);
+            // System.out.println("ID is: " + id);
+
+            System.out.println("Enter the course ID whose hours to be updated: ");
+            int id = sc.nextInt();
+            System.out.println("Enter hours to be updated");
+            int hours = sc.nextInt();
+            System.out.println(updateByID(conn, id, hours));
 
             sc.close();
         } catch (SQLException e) {
