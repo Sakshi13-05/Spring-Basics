@@ -3,6 +3,8 @@ package com.example.demo.SpringMVC.controller;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.SpringMVC.dto.StudentDTO;
+import com.example.demo.SpringMVC.entities.StudentEntity;
+import com.example.demo.SpringMVC.repo.StudentRepository;
 
 import ch.qos.logback.core.net.ssl.SSLNestedComponentRegistryRules;
 
@@ -19,14 +21,16 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
 public class StudentController {
-    @GetMapping("/rollnumber")
-    public int getRollNumber() {
-        return 456;
+
+    private StudentRepository studentRepository;
+
+    public StudentController(StudentRepository studentRepository) {
+        this.studentRepository = studentRepository;
     }
 
     @GetMapping("/student/{studentId}")
-    public StudentDTO getStudentById(@PathVariable Long studentId) {
-        return new StudentDTO(studentId, "sakshi", "s@gmail.com", 13, LocalDate.of(2005, 5, 12), true);
+    public StudentEntity getStudentById(@PathVariable Long studentId) {
+        return studentRepository.findById(studentId).orElse(null);
     }
 
     @GetMapping("student")
@@ -39,7 +43,15 @@ public class StudentController {
 
     @PostMapping("/student/create")
     public String createStudent(@RequestBody StudentDTO student) {
-        student.setId(1L);
+        StudentEntity entity = new StudentEntity(
+                student.getId(),
+                student.getName(),
+                student.getEmail(),
+                student.getAge(),
+                student.getDateOfJoining(),
+                student.isActive());
+
+        studentRepository.save(entity);
         return "created";
     }
 }
