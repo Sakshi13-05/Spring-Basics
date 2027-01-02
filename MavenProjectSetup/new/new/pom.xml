@@ -60,6 +60,13 @@
 		</dependency>
 
 		<dependency>
+    		<groupId>org.postgresql</groupId>
+    		<artifactId>postgresql</artifactId>
+    		<scope>runtime</scope>
+		</dependency>
+
+
+		<dependency>
     		<groupId>org.modelmapper</groupId>
     		<artifactId>modelmapper</artifactId>
 			<version>3.2.1</version>
@@ -84,7 +91,7 @@
 					<archive>
 						<manifest>
 							<mainClass>
-								Starter
+								HibernateStarter 
 							</mainClass>
 						</manifest>
 
@@ -101,7 +108,7 @@
 				<app.environment>development</app.environment>
 			</properties>
 			<build>
-				<finalName>starter-prd</finalName>
+				<finalName>hibernate-starter-prd</finalName>
 			</build>
 		</profile>
 	</profiles>

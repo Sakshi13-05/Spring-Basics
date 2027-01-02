@@ -16,5 +16,4 @@ public class StudentDTO {
     private int age;
     private LocalDate dateOfJoining;
     private boolean isActive;
-
 }

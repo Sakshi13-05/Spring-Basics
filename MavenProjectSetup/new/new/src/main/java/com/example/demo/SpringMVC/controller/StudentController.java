@@ -60,5 +60,4 @@ public class StudentController {
     public boolean deleteStudent(@PathVariable Long studentId) {
         return studentService.deleteStudent(studentId);
     }
-
 }
